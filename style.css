@@ -6,22 +6,21 @@
 ========================================= */
 
 :root {
-    --bg: #F7F1E8;
-    --panel: #FFFAF3;
-    --panel2: #F1E5D5;
-    --line: #DFCBB5;
+  --bg: #F7F1E8;
+  --panel: #FFFAF3;
+  --panel2: #F1E5D5;
+  --line: #DFCBB5;
 
-    --text: #3E2D22;
-    --muted: #8B7664;
+  --text: #3E2D22;
+  --muted: #8B7664;
 
-    --blue: #A8754F;
-    --cyan: #9A6845;
-    --violet: #B18A68;
-    --orange: #C18A55;
-    --pink: #C18D86;
-    --green: #78916B;
+  --blue: #A8754F;
+  --cyan: #9A6845;
+  --violet: #B18A68;
+  --orange: #C18A55;
+  --pink: #C18D86;
+  --green: #78916B;
 }
-
 /* =========================================
    GLOBAL
 ========================================= */
