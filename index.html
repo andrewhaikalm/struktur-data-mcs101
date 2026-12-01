@@ -1,139 +1,40 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Structures Lab — MCS101 Modul 9</title>
-<style>
-:root{--bg:#0b1220;--panel:#121d31;--panel2:#192740;--line:#2b3b56;--text:#eaf1ff;--muted:#9fb0ca;--blue:#60a5fa;--cyan:#42d6d0;--orange:#fb923c;--green:#86d66b;--pink:#f472b6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#172b49 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:30px max(22px,calc((100% - 1180px)/2)) 22px;border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:8px 0}header p{color:var(--muted);max-width:760px;margin:10px 0 0}
-main{max-width:1180px;margin:24px auto;padding:0 20px 50px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab,button{border:1px solid var(--line);background:#18263d;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650;transition:.2s}
-.tab:hover,button:hover{border-color:var(--blue);transform:translateY(-1px)}.tab.active{background:var(--blue);color:#071426;border-color:var(--blue)}
-button.primary{background:var(--cyan);color:#052329;border:0}button.warn{background:#452b27;border-color:#754238;color:#ffd2c5}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:16px}
-.card{background:linear-gradient(145deg,var(--panel),#101a2c);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 16px 40px #0002}
-.card h2{margin:0 0 4px;font-size:22px}.sub{color:var(--muted);margin:0 0 18px}
-.stage{min-height:270px;background:#0c1628;border:1px dashed #344966;border-radius:13px;padding:20px;display:flex;align-items:center;justify-content:center;overflow:auto}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-input{background:#0a1425;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;width:115px}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.legend{font-size:12px;color:var(--muted);margin-top:12px}
-.info{color:var(--muted);font-size:14px}.info strong{color:var(--text)}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{background:#20334e;border:1px solid #344966;color:#c9dcf7;border-radius:99px;padding:4px 9px;font-size:12px}
-.array{display:flex;gap:7px;align-items:flex-end}.cell{width:62px;height:78px;border:1px solid #4672a9;background:#1e3b62;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pop .35s ease}.cell b{font-size:21px}.cell small{color:#a9c5e8}.cell.active{background:#146b78;border-color:var(--cyan);box-shadow:0 0 20px #42d6d055}
-@keyframes pop{from{transform:translateY(14px) scale(.85);opacity:0}to{transform:none;opacity:1}}
-.nodes{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center}.node{min-width:66px;padding:13px 15px;text-align:center;border-radius:10px;background:#24466f;border:1px solid #5d8fc7;font-weight:750;animation:pop .35s}.arrow{color:var(--cyan);font-size:24px}
-.stack{display:flex;flex-direction:column-reverse;gap:7px;width:150px;border-bottom:3px solid #9fb0ca;padding:8px}.stack .node{background:#315d91}
-.queue{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}.queue .node{background:#75421f;border-color:#e99b54}
-.tree{width:100%;max-width:570px}.tree svg{width:100%;height:auto;overflow:visible}.tree line{stroke:#5c7597;stroke-width:3}.tree circle{fill:#234c78;stroke:#80b8f4;stroke-width:2}.tree circle.visited{fill:#087d79;stroke:#6ff2d9}.tree text{fill:white;font-size:14px;text-anchor:middle;dominant-baseline:middle;font-weight:bold}
-.graph svg{width:100%;max-width:540px;height:auto}.graph line{stroke:#5c7597;stroke-width:3}.graph line.path{stroke:var(--orange);stroke-width:5}.graph circle{fill:#234c78;stroke:#80b8f4;stroke-width:2}.graph circle.visited{fill:#087d79;stroke:#6ff2d9}.graph text{fill:white;font-size:14px;text-anchor:middle;dominant-baseline:middle;font-weight:bold}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{background:#0c1628;border:1px solid var(--line);padding:10px;border-radius:10px}.metric small{color:var(--muted);display:block}.metric b{font-size:16px}
-.status{min-height:24px;color:var(--cyan);margin-top:12px;font-size:13px}
-footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.stage{min-height:230px}.card{padding:16px}.cell{width:48px;height:68px}}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Structures Lab | Beranda</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
- <div class="eyebrow">MCS101 · Topics in Programming · Modul 9</div>
- <h1>Data Structures <span style="color:var(--cyan)">Lab</span></h1>
- <p>Jelajahi enam tipe struktur data utama melalui simulasi interaktif. Tambahkan, hapus, cari, dan telusuri data untuk melihat bagaimana setiap struktur bekerja.</p>
-</header>
+<div class="topbar"><a class="brand" href="index.html"><span class="brand-mark">DS</span><span>Data Structures <b>Lab</b><small>MCS101 · Modul 9</small></span></a><button class="menu-toggle" aria-label="Buka menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button><nav class="nav"><a class="active" href="index.html">Beranda</a><a href="materi.html">Materi</a><a href="definisi.html">Definisi</a><a href="simulasi.html">Simulasi</a></nav></div>
 <main>
- <nav class="tabs" id="tabs">
-  <button class="tab active" data-id="array">▦ Array</button><button class="tab" data-id="list">⇢ Linked List</button>
-  <button class="tab" data-id="stack">▤ Stack</button><button class="tab" data-id="queue">⇥ Queue</button>
-  <button class="tab" data-id="tree">⌘ Tree</button><button class="tab" data-id="graph">✣ Graph</button>
- </nav>
- <section class="layout">
-  <div class="card">
-   <h2 id="title">Array</h2><p class="sub" id="subtitle">Koleksi elemen bertipe sama yang diakses menggunakan indeks.</p>
-   <div class="stage" id="stage" aria-live="polite"></div>
-   <div class="controls" id="controls"></div><div class="status" id="status">Array siap digunakan.</div>
-   <div class="legend" id="legend"></div>
-  </div>
-  <aside class="card">
-   <h2>Konsep Utama</h2><p class="sub">Ringkasan berdasarkan Modul 9</p>
-   <div class="info" id="explain"></div>
-   <div class="pills" id="tags"></div>
-   <div class="metrics" id="metrics"></div>
-  </aside>
- </section>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">INTERACTIVE LEARNING EXPERIENCE</span><h1>Kenali cara data<br><span class="gradient">disusun & bekerja.</span></h1>
+ <p>Pelajari enam tipe struktur data utama melalui materi ringkas, visualisasi, dan simulasi interaktif. Mulai dari konsep dasar hingga cara kerja setiap operasi.</p>
+ <div class="hero-actions"><a class="btn primary" href="materi.html">Jelajahi Materi <span>→</span></a><a class="btn ghost" href="simulasi.html">Coba Simulasi</a></div>
+ <div class="hero-meta"><span>✦ 6 struktur data</span><span>◷ Modul 9</span><span>⌘ Praktik interaktif</span></div></div>
+ <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">DATA<br><b>STRUCTURE</b></div><div class="float-card fc1">▦ <b>Array</b><small>Indexed data</small></div><div class="float-card fc2">⇢ <b>Linked List</b><small>Connected nodes</small></div><div class="float-card fc3">▤ <b>Stack</b><small>LIFO</small></div><div class="float-card fc4">⌘ <b>Tree</b><small>Hierarchy</small></div></div>
+</section>
+<section class="section">
+ <div class="section-heading"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>Identitas Mahasiswa</h2><p>Lengkapi informasi berikut untuk personalisasi halaman pembelajaran.</p></div><span class="tag">Profil pembelajaran</span></div>
+ <div class="profile card"><div class="avatar" id="avatar">M</div><div class="profile-fields">
+  <label>Nama Lengkap<input id="studentName" placeholder="Masukkan nama lengkap"></label>
+  <label>NIM<input id="studentNim" placeholder="Masukkan NIM"></label>
+  <label>Mata Kuliah<input value="MCS101 – Topics in Programming" readonly></label>
+  <label>Program Studi<input value="Magister Ilmu Komputer" readonly></label>
+  <label>Fakultas / Universitas<input value="Universitas Esa Unggul" readonly></label>
+  <label>Dosen Pengampu<input value="Tim Dosen Pengampu Topics in Programming" readonly></label>
+  <div class="profile-actions"><button class="btn primary" onclick="saveProfile()">Simpan Identitas</button><span id="profileStatus" class="muted">Data nama dan NIM disimpan di browser ini.</span></div>
+ </div></div>
+</section>
+<section class="section">
+ <div class="section-heading"><div><span class="eyebrow">EXPLORE THE MODULE</span><h2>Mulai dari mana?</h2><p>Pilih bagian yang ingin kamu pelajari.</p></div></div>
+ <div class="feature-grid">
+  <a class="feature-card" href="materi.html"><span class="feature-icon blue">▦</span><h3>Materi Utama</h3><p>Pelajari Array, Linked List, Stack, Queue, Tree, dan Graph.</p><span class="card-link">Buka materi →</span></a>
+  <a class="feature-card" href="definisi.html"><span class="feature-icon violet">✧</span><h3>Glosarium & Konsep</h3><p>Pahami istilah penting, klasifikasi, dan kompleksitas struktur data.</p><span class="card-link">Pelajari definisi →</span></a>
+  <a class="feature-card" href="simulasi.html"><span class="feature-icon mint">⌘</span><h3>Lab Simulasi</h3><p>Tambahkan, hapus, dan telusuri elemen untuk melihat prosesnya.</p><span class="card-link">Mulai praktik →</span></a>
+ </div>
+</section>
+<section class="callout"><div><span class="eyebrow">LEARNING GOAL</span><h2>Memilih struktur data yang tepat adalah bagian dari solusi.</h2><p>Pahami karakteristik dan operasi setiap struktur agar dapat menentukan pilihan yang sesuai dengan persoalan pemrograman.</p></div><a class="btn primary" href="definisi.html">Lihat konsep dasar →</a></section>
 </main>
-<footer>Materi dirangkum dari MCS101 – Topics in Programming, Modul 9, halaman 6–10. Simulasi ini merupakan media pembelajaran interaktif.</footer>
-<script>
-const $=s=>document.querySelector(s);
-const state={array:[12,25,37,48],list:[12,25,37,48],stack:['D1','D2','D3'],queue:['Andi','Budi','Citra'],treeVisited:[],graphVisited:[]};
-let current='array';
-const descriptions={
-array:{title:'Array',sub:'Koleksi elemen bertipe sama yang diakses menggunakan indeks.',ex:'Array menyimpan elemen secara berurutan. Indeks dimulai dari 0 sehingga elemen dapat diakses secara acak (random access). Ukuran array perlu ditentukan sebelum digunakan.',tags:['Linear','Index 0, 1, 2, …','Random access'],ops:'insert · search/read · remove',space:'Kontigu / terindeks'},
-list:{title:'Linked List',sub:'Node-node yang saling terhubung menggunakan referensi atau pointer.',ex:'Node pertama disebut head dan node terakhir disebut tail yang menunjuk ke null. Ukurannya dinamis, tetapi akses dilakukan secara sekuensial dari node awal.',tags:['Linear','Head → Tail','Pointer / Reference'],ops:'insertAtStart · insertAtEnd · remove · traverse',space:'Dinamis saat run-time'},
-stack:{title:'Stack',sub:'Penambahan dan penghapusan data terjadi pada satu ujung (top).',ex:'Stack menggunakan prinsip LIFO (Last In First Out): data yang terakhir masuk akan menjadi data pertama yang keluar. Analogi: tumpukan piring.',tags:['Linear','LIFO','Top'],ops:'push · pop · peek',space:'Satu ujung operasi'},
-queue:{title:'Queue',sub:'Data masuk dari rear dan keluar dari front.',ex:'Queue menggunakan prinsip FIFO (First In First Out): data yang datang lebih dahulu akan dilayani lebih dahulu. Analogi: antrean layanan.',tags:['Linear','FIFO','Front / Rear'],ops:'enqueue · dequeue · peek',space:'Dua ujung operasi'},
-tree:{title:'Tree',sub:'Node-node yang membentuk hubungan hierarkis (one to many).',ex:'Tree memiliki satu root. Node dapat memiliki parent, child, sibling, dan leaf. Binary tree memiliki maksimal dua child: left dan right.',tags:['Non-linear','Root','Parent / Child','Leaf'],ops:'preorder · inorder · postorder',space:'Hierarkis'},
-graph:{title:'Graph',sub:'Kumpulan node (vertex) dan garis penghubung (edge).',ex:'Graph merepresentasikan hubungan yang fleksibel. Edge dapat directed atau undirected, serta weighted atau unweighted. DFS menggunakan stack; BFS menggunakan queue.',tags:['Non-linear','Node + Edge','DFS / BFS'],ops:'DFS · BFS · adjacency list / matrix',space:'Jaringan'}
-};
-function button(label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;return b}
-function input(placeholder){const i=document.createElement('input');i.placeholder=placeholder;i.setAttribute('aria-label',placeholder);return i}
-function setStatus(t){$('#status').textContent=t}
-function render(){
- const d=descriptions[current];$('#title').textContent=d.title;$('#subtitle').textContent=d.sub;$('#explain').textContent=d.ex;$('#legend').textContent='Operasi / istilah: '+d.ops;
- $('#tags').innerHTML=d.tags.map(x=>`<span class="pill">${x}</span>`).join('');
- $('#metrics').innerHTML=`<div class="metric"><small>Klasifikasi</small><b>${['array','list','stack','queue'].includes(current)?'Linear':'Non-linear'}</b></div><div class="metric"><small>Karakteristik</small><b>${d.space}</b></div>`;
- const c=$('#controls');c.innerHTML='';const add=(...a)=>c.append(button(...a));
- if(current==='array'){
-  const v=input('Nilai');const idx=input('Indeks');
-  add('Insert',()=>{let n=Number(idx.value);if(v.value.trim()==='')return setStatus('Masukkan nilai terlebih dahulu.');if(!Number.isInteger(n)||n<0||n>state.array.length)n=state.array.length;state.array.splice(n,0,v.value);setStatus(`Nilai ${v.value} dimasukkan pada indeks ${n}.`);renderStage()},'primary');
-  add('Remove',()=>{let n=Number(idx.value);if(!Number.isInteger(n)||n<0||n>=state.array.length)return setStatus('Indeks tidak valid.');let x=state.array.splice(n,1)[0];setStatus(`Nilai ${x} pada indeks ${n} dihapus.`);renderStage()});
-  add('Search',()=>{let n=state.array.indexOf(v.value);setStatus(n>=0?`${v.value} ditemukan pada indeks ${n}.`:`${v.value} tidak ditemukan.`);renderStage(n)});
-  c.append(v,idx);
- }else if(current==='list'){
-  const v=input('Nilai node');
-  add('Insert awal',()=>{if(!v.value)return;state.list.unshift(v.value);setStatus('Node baru ditambahkan sebagai head.');renderStage()},'primary');
-  add('Insert akhir',()=>{if(!v.value)return;state.list.push(v.value);setStatus('Node baru ditambahkan sebagai tail.');renderStage()});
-  add('Remove head',()=>{if(!state.list.length)return;setStatus('Head '+state.list.shift()+' dihapus.');renderStage()});
-  add('Traverse',()=>setStatus('Penelusuran berjalan dari head menuju tail → null.'));
-  c.append(v);
- }else if(current==='stack'){
-  const v=input('Nama item');
-  add('Push',()=>{if(!v.value)return;state.stack.push(v.value);setStatus(`${v.value} ditambahkan ke TOP (push).`);renderStage()},'primary');
-  add('Pop',()=>{if(!state.stack.length)return setStatus('Stack kosong.');setStatus(`${state.stack.pop()} dikeluarkan dari TOP (pop).`);renderStage()});
-  add('Peek',()=>setStatus(state.stack.length?'Item teratas: '+state.stack.at(-1):'Stack kosong.'));
-  c.append(v);
- }else if(current==='queue'){
-  const v=input('Nama antrean');
-  add('Enqueue',()=>{if(!v.value)return;state.queue.push(v.value);setStatus(`${v.value} masuk ke REAR (enqueue).`);renderStage()},'primary');
-  add('Dequeue',()=>{if(!state.queue.length)return setStatus('Queue kosong.');setStatus(`${state.queue.shift()} dilayani dari FRONT (dequeue).`);renderStage()});
-  add('Peek',()=>setStatus(state.queue.length?'Data terdepan: '+state.queue[0]:'Queue kosong.'));
-  c.append(v);
- }else if(current==='tree'){
-  add('Preorder',()=>traverseTree('preorder'),'primary');add('Inorder',()=>traverseTree('inorder'));add('Postorder',()=>traverseTree('postorder'));add('Reset',()=>{state.treeVisited=[];renderStage()});
- }else{
-  add('DFS',()=>traverseGraph('DFS'),'primary');add('BFS',()=>traverseGraph('BFS'));add('Reset',()=>{state.graphVisited=[];renderStage()});
- }
- renderStage();
-}
-function renderStage(found=-1){
- const s=$('#stage');
- if(current==='array'){s.innerHTML='<div class="array">'+state.array.map((x,i)=>`<div class="cell ${i===found?'active':''}"><b>${x}</b><small>index ${i}</small></div>`).join('')+'</div>'}
- if(current==='list'){s.innerHTML='<div><div class="info" style="text-align:center;margin-bottom:12px">HEAD</div><div class="nodes">'+(state.list.map((x,i)=>`<div class="node">${x}</div>${i<state.list.length-1?'<span class="arrow">→</span>':''}`).join('')||'<span class="info">List kosong</span>')+'<span class="arrow">→ null</span></div><div class="info" style="text-align:center;margin-top:12px">TAIL</div></div>'}
- if(current==='stack'){s.innerHTML='<div><div class="info" style="text-align:center">TOP ↓</div><div class="stack">'+state.stack.map(x=>`<div class="node">${x}</div>`).join('')+'</div></div>'}
- if(current==='queue'){s.innerHTML='<div><div class="info" style="text-align:center;margin-bottom:12px">FRONT →</div><div class="queue">'+(state.queue.map(x=>`<div class="node">${x}</div>`).join('')||'<span class="info">Queue kosong</span>')+'</div><div class="info" style="text-align:center;margin-top:12px">← REAR</div></div>'}
- if(current==='tree')s.innerHTML=treeSvg();
- if(current==='graph')s.innerHTML=graphSvg();
-}
-function treeSvg(){const nodes=[['A',300,35],['B',175,115],['C',425,115],['D',110,205],['E',240,205],['F',365,205],['G',490,205]],edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];return `<div class="tree"><svg viewBox="0 0 600 245">${edges.map(([a,b])=>`<line x1="${nodes[a][1]}" y1="${nodes[a][2]}" x2="${nodes[b][1]}" y2="${nodes[b][2]}"/>`).join('')}${nodes.map(([v,x,y])=>`<circle class="${state.treeVisited.includes(v)?'visited':''}" cx="${x}" cy="${y}" r="23"/><text x="${x}" y="${y}">${v}</text>`).join('')}</svg></div>`}
-function traverseTree(mode){const orders={preorder:['A','B','D','E','C','F','G'],inorder:['D','B','E','A','F','C','G'],postorder:['D','E','B','F','G','C','A']};state.treeVisited=orders[mode];renderStage();setStatus(`${mode} traversal: ${orders[mode].join(' → ')}`)}
-const graphNodes=[['A',90,90],['B',270,45],['C',450,100],['D',140,235],['E',340,225],['F',510,245]];
-const graphEdges=[[0,1],[0,3],[1,2],[1,4],[2,4],[3,4],[4,5],[2,5]];
-function graphSvg(){return `<div class="graph"><svg viewBox="0 0 600 310">${graphEdges.map(([a,b])=>`<line class="${state.graphVisited.length&&state.graphVisited.includes(graphNodes[a][0])&&state.graphVisited.includes(graphNodes[b][0])?'path':''}" x1="${graphNodes[a][1]}" y1="${graphNodes[a][2]}" x2="${graphNodes[b][1]}" y2="${graphNodes[b][2]}"/>`).join('')}${graphNodes.map(([v,x,y])=>`<circle class="${state.graphVisited.includes(v)?'visited':''}" cx="${x}" cy="${y}" r="24"/><text x="${x}" y="${y}">${v}</text>`).join('')}</svg></div>`}
-function traverseGraph(mode){const order=mode==='DFS'?['A','B','C','F','E','D']:['A','B','D','C','E','F'];state.graphVisited=order;renderStage();setStatus(`${mode}: ${order.join(' → ')}. ${mode==='DFS'?'Menelusuri sedalam mungkin terlebih dahulu (stack).':'Menelusuri per tingkat/melebar (queue).'}`)}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;current=b.dataset.id;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));setStatus('Simulasi '+descriptions[current].title+' siap.');render()});
-render();
-</script>
-</body></html>
+<footer>Data Structures Lab · MCS101 – Topics in Programming · Modul 9</footer>
+<script src="app.js"></script></body></html>
